@@ -1,1 +1,0 @@
-# Guia_de_Comandos.md

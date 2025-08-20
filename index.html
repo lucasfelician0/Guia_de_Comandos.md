@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Rápido de Comandos de Terminal e SFTP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .docs-container {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            height: 100vh;
+        }
+        .sidebar {
+            background-color: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+        }
+        .content {
+            background-color: #ffffff;
+            padding: 2rem 3rem;
+            overflow-y: auto;
+        }
+        .command-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s ease-in-out;
+        }
+        .command-card:hover {
+            box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+        }
+        .command-header {
+            padding: 1rem 1.5rem;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
+        }
+        .command-body {
+            padding: 1.5rem;
+        }
+        code.inline-code {
+            background-color: #eef2ff;
+            color: #4338ca;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        pre code {
+            display: block;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.5rem;
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="docs-container">
+        <!-- Sidebar Falsa para Estilo -->
+        <aside class="sidebar p-6 hidden md:block">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Navegação</h2>
+            <ul class="space-y-2">
+                <li><a href="#terminal" class="text-gray-600 hover:text-indigo-600 font-medium">Terminal Local</a></li>
+                <li><a href="#sftp" class="text-gray-600 hover:text-indigo-600 font-medium">SFTP</a></li>
+                <li><a href="#geral" class="text-gray-600 hover:text-indigo-600 font-medium">Geral</a></li>
+            </ul>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="content">
+            <header class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-900">Guia de Comandos</h1>
+                <p class="text-gray-500 mt-2">Uma referência rápida para comandos de terminal e transferência de arquivos (SFTP).</p>
+            </header>
+
+            <!-- Seção Terminal Local -->
+            <section id="terminal">
+                <h2 class="text-2xl font-semibold text-gray-800 border-b pb-2 mb-6">Terminal Local (Sua Máquina)</h2>
+
+                <!-- PWD -->
+                <div class="command-card">
+                    <div class="command-header"><h3 class="text-xl font-semibold text-gray-800">pwd</h3></div>
+                    <div class="command-body">
+                        <p class="text-gray-600 mb-4"><strong class="text-gray-800">O que faz?</strong> Mostra o caminho completo do diretório (pasta) em que você está agora.</p>
+                        <p class="text-gray-700 font-medium mb-2">Exemplo:</p>
+                        <pre><code>$ pwd
+/Users/seu_usuario/Documents</code></pre>
+                    </div>
+                </div>
+
+                <!-- CD -->
+                <div class="command-card">
+                    <div class="command-header"><h3 class="text-xl font-semibold text-gray-800">cd</h3></div>
+                    <div class="command-body">
+                        <p class="text-gray-600 mb-4"><strong class="text-gray-800">O que faz?</strong> Muda o diretório atual para o que você especificar.</p>
+                        <p class="text-gray-700 font-medium mb-2">Como usar:</p>
+                        <pre><code>cd [caminho_do_diretorio]</code></pre>
+                        <p class="text-gray-700 font-medium mt-4 mb-2">Exemplo Prático:</p>
+                        <pre><code># Vai para a pasta Downloads
+$ cd ~/Downloads</code></pre>
+                    </div>
+                </div>
+
+                 <!-- SCP -->
+                <div class="command-card">
+                    <div class="command-header"><h3 class="text-xl font-semibold text-gray-800">scp</h3></div>
+                    <div class="command-body">
+                        <p class="text-gray-600 mb-4"><strong class="text-gray-800">O que faz?</strong> Copia arquivos de forma segura entre o seu computador e um servidor remoto.</p>
+                        <p class="text-gray-700 font-medium mb-2">Como usar (Baixar do servidor):</p>
+                        <pre><code>scp usuario@servidor:/caminho/remoto/arquivo.txt /caminho/local/</code></pre>
+                        <p class="text-gray-700 font-medium mt-4 mb-2">Exemplo Prático:</p>
+                        <pre><code># Baixa o 'backup.zip' do servidor para a pasta Downloads
+$ scp admin@site.com:/tmp/backup.zip ~/Downloads/</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção SFTP -->
+            <section id="sftp" class="mt-12">
+                <h2 class="text-2xl font-semibold text-gray-800 border-b pb-2 mb-6">SFTP (Dentro do Servidor)</h2>
+
+                <!-- SFTP -->
+                <div class="command-card">
+                    <div class="command-header"><h3 class="text-xl font-semibold text-gray-800">sftp</h3></div>
+                    <div class="command-body">
+                        <p class="text-gray-600 mb-4"><strong class="text-gray-800">O que faz?</strong> Inicia uma sessão segura de transferência de arquivos com um servidor.</p>
+                        <p class="text-gray-700 font-medium mb-2">Como usar:</p>
+                        <pre><code>sftp usuario@servidor</code></pre>
+                    </div>
+                </div>
+
+                <!-- LCD -->
+                <div class="command-card">
+                    <div class="command-header"><h3 class="text-xl font-semibold text-gray-800">lcd</h3></div>
+                    <div class="command-body">
+                        <p class="text-gray-600 mb-4"><strong class="text-gray-800">O que faz?</strong> (Local Change Directory) Define a pasta de destino na <strong class="text-indigo-600">sua máquina local</strong> para onde os arquivos serão baixados.</p>
+                        <p class="text-gray-700 font-medium mb-2">Exemplo (dentro do sftp):</p>
+                        <pre><code>sftp> lcd ~/Downloads
+Local directory now /Users/seu_usuario/Downloads</code></pre>
+                    </div>
+                </div>
+
+                <!-- GET -->
+                <div class="command-card">
+                    <div class="command-header"><h3 class="text-xl font-semibold text-gray-800">get</h3></div>
+                    <div class="command-body">
+                        <p class="text-gray-600 mb-4"><strong class="text-gray-800">O que faz?</strong> Baixa um arquivo do servidor remoto para a pasta local definida com <code class="inline-code">lcd</code>.</p>
+                        <p class="text-gray-700 font-medium mb-2">Exemplo (dentro do sftp):</p>
+                        <pre><code>sftp> get relatorio_final.pdf
+Fetching /caminho/remoto/relatorio_final.pdf to /Users/seu_usuario/Downloads/relatorio_final.pdf</code></pre>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Seção Geral -->
+            <section id="geral" class="mt-12">
+                <h2 class="text-2xl font-semibold text-gray-800 border-b pb-2 mb-6">Geral</h2>
+                <!-- EXIT / BYE -->
+                <div class="command-card">
+                    <div class="command-header"><h3 class="text-xl font-semibold text-gray-800">exit / bye / quit</h3></div>
+                    <div class="command-body">
+                        <p class="text-gray-600 mb-4"><strong class="text-gray-800">O que faz?</strong> Encerra a sessão atual, seja uma conexão SSH ou SFTP, e retorna ao seu terminal local.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
